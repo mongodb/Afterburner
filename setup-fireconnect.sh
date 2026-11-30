@@ -81,6 +81,9 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
+// Anthropic "in" prices show 1h cache writes (currently priced at 2x non-cachable input).
+// ~98% of our "input" tokens bill that way, approximating a 1M read or a 1M-cached miss.
+// Fireworks charges the same price regardless of cachability, but provides no fixed TTL.
 const MODELS = [
   {
     model: "deepseek-v4p1-flash-1017[1m]",
@@ -95,22 +98,22 @@ const MODELS = [
   {
     model: "claude-haiku-5-5[1m]",
     label: "Claude Haiku 5.5",
-    description: "👀 Anthropic: cached $0.05  · in  $0.50 · out  $2.50 (-80% discount <100k)",
+    description: "👀 Anthropic: cached $0.05  · in  $1    · out  $2.50 (-80% discount <100k)",
   },
   {
     model: "claude-sonnet-5-5[1m]",
     label: "Claude Sonnet 5.5",
-    description: "👀 Anthropic: cached $0.10  · in  $2    · out $10",
+    description: "👀 Anthropic: cached $0.10  · in  $4    · out $10",
   },
   {
     model: "claude-opus-5-5[1m]",
     label: "Claude Opus 5.5",
-    description: "👀 Anthropic: cached $0.20  · in  $4    · out $20",
+    description: "👀 Anthropic: cached $0.20  · in  $8    · out $20",
   },
   {
     model: "claude-fable-5-2[1m]",
     label: "Claude Fable 5.2",
-    description: "👀 Anthropic: cached $0.20  · in  $8    · out $40",
+    description: "👀 Anthropic: cached $0.20  · in  $16   · out $40",
   },
   {
     model: "glm-5p3[1m]",
