@@ -96,6 +96,11 @@ const MODELS = [
     description: "👀 Fireworks: cached $0.03  · in  $0.15 · out  $0.50",
   },
   {
+    model: "minimax-m3p1-flash[1m]",
+    label: "MiniMax M3.1 Flash",
+    description: "👀 Fireworks: cached $0.015 · in  $0.15 · out $0.60",
+  },
+  {
     model: "claude-haiku-5-5[1m]",
     label: "Claude Haiku 5.5",
     description: "👀 Anthropic: cached $0.05  · in  $1    · out  $2.50 (-80% discount <100k)",
@@ -124,11 +129,6 @@ const MODELS = [
     model: "kimi-k3p1-pro[1m]",
     label: "Kimi K3.1 Pro",
     description: "👀 Fireworks: cached $0.20  · in  $2    · out $10",
-  },
-  {
-    model: "minimax-m3p1-flash[1m]",
-    label: "[EXP] MiniMax M3.1 Flash",
-    description: "👀 Fireworks: cached $0.015 · in  $0.15 · out $0.60",
   },
   {
     model: "ember-1[1m]",
