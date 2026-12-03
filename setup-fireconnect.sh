@@ -131,14 +131,14 @@ const MODELS = [
     description: "👀 Fireworks: cached $0.20  · in  $2    · out $10",
   },
   {
-    model: "ember-1[1m]",
-    label: "[EXP] Ember (FW fine-tuned K3)",
-    description: "👀 Fireworks: cached $0.30  · in  $3    · out $15",
+    model: "qwen4-max",
+    label: "[EXP] Qwen4 Max",
+    description: "👀 Fireworks: cached $0.075 · in  $1.50 · out  $4.50",
   },
   {
-    model: "qwen3p8-max",
-    label: "[EXP] Qwen 3.8 Max",
-    description: "👀 Fireworks: cached $0.25  · in  $2    · out  $6",
+    model: "hy4-flash[1m]",
+    label: "[EXP] Hy4 Max",
+    description: "👀 Fireworks: cached $0.003 · in  $0.07 · out  $0.281",
   },
 ];
 
